@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../user.service';
+import { IUser } from '../user';
 
 @Component({
   selector: 'app-user-list',
@@ -17,7 +18,12 @@ export class UserListComponent {
   pageTitle = 'User List';
 
   // Expose the state as signals
+  users = this.userService.users;
+  selectedUserId = this.userService.selectedUserId;
 
   // Set the selected user
+  onSelected(id: number) {
+    this.userService.selectedUserId.set(id);
+  }
 
 }
