@@ -24,5 +24,6 @@ export class UserService {
   // Set the selected user
   setSelectedUser(id: number) {
     this.selectedUserId.set(id)
+    console.log("userService -> setSelectedUser(id) : ", id)
   }
 }

@@ -16,7 +16,14 @@ export class TodoService {
   todoUrl = 'https://jsonplaceholder.typicode.com/todos?userId=';
 
   // When the selected user changes, get the user's tasks
+  private userTask$ = toObservable(this.userService.selectedUserId).pipe(
+    switchMap(userId => this.http.get<ToDo[]>(this.todoUrl + userId))
+  );
+  userTask = toSignal(this.userTask$, { initialValue: [] as ToDo[] });
 
   // Mark the task completed
+  markCompleted(task: ToDo) {
+    task.completed = true;
+  }
 
 }

@@ -18,7 +18,11 @@ export class UserTodosComponent {
   pageTitle = 'User Tasks';
 
   // Expose the state as signals
+  userTasks = this.todoService.userTask;
 
   // Mark as completed
+  markComplete(task: ToDo) {
+    this.todoService.markCompleted(task);
+  }
 
 }

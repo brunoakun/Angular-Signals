@@ -23,7 +23,9 @@ export class UserListComponent {
 
   // Set the selected user
   onSelected(id: number) {
-    this.userService.selectedUserId.set(id);
+    console.log('__UserListComponent onSelected() : id : ', id)
+    this.userService.setSelectedUser(id);
+    //this.userService.selectedUserId.set(id);
   }
 
 }
